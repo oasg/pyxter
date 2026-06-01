@@ -577,15 +577,8 @@ class Agent:
 # ------------------------------------------------------------------
 # Default tools (placeholder - extend as needed)
 # ------------------------------------------------------------------
-
 def _get_default_tools() -> list[BaseTool]:
-    """Return the default tool set. Override with real tools as the project grows."""
-    from langchain_core.tools import tool
+    """Return the default tool set."""
+    from src.tools.builtin import get_builtin_tools
 
-    @tool
-    async def get_current_time() -> str:
-        """Get the current date and time."""
-        from datetime import datetime
-        return datetime.now().isoformat()
-
-    return [get_current_time]
+    return get_builtin_tools()
